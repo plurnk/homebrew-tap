@@ -1,0 +1,69 @@
+class Plurnk < Formula
+  desc "Terminal client and ACPv2 agentic runtime"
+  homepage "https://github.com/plurnk/plurnk"
+  url "https://registry.npmjs.org/@plurnk/plurnk/-/plurnk-12.0.0.tgz"
+  sha256 "57cb328ca88724e694256913ecb8313267b65a95ce6d8ea6e675c746539cd507"
+  license "MIT"
+
+  livecheck do
+    url "https://registry.npmjs.org/@plurnk/plurnk/latest"
+    strategy :json do |json|
+      json["version"]
+    end
+  end
+
+  depends_on "node"
+
+  def install
+    system "npm", "install", *std_npm_args, "--ignore-scripts"
+
+    node_bin = Formula["node"].opt_bin
+    cli_root = libexec/"lib/node_modules/@plurnk/plurnk"
+    cli_entry = cli_root/"bin/plurnk.js"
+    cli_entry.chmod 0755
+    (bin/"plurnk").write_env_script cli_entry, PATH: "#{node_bin}:${PATH}"
+
+    man1.install cli_root/"dist/posix/man/plurnk.1"
+    bash_completion.install cli_root/"dist/posix/completions/plurnk.bash" => "plurnk"
+    zsh_completion.install cli_root/"dist/posix/completions/_plurnk" => "_plurnk"
+    fish_completion.install cli_root/"dist/posix/completions/plurnk.fish" => "plurnk.fish"
+
+    service_candidates = [
+      cli_root/"node_modules/@plurnk/plurnk-service",
+      libexec/"lib/node_modules/@plurnk/plurnk-service",
+    ]
+    service_root = service_candidates.find { |candidate| (candidate/"dist/service.js").exist? }
+    return if service_root.nil?
+
+    service_entry = service_root/"dist/service.js"
+    service_entry.chmod 0755
+    (bin/"plurnk-service").write_env_script service_entry, PATH: "#{node_bin}:${PATH}"
+
+    man1.install service_root/"dist/man/plurnk-service.1" if (service_root/"dist/man/plurnk-service.1").exist?
+    if (service_root/"dist/completions/plurnk-service.bash").exist?
+      bash_completion.install service_root/"dist/completions/plurnk-service.bash" => "plurnk-service"
+    end
+    if (service_root/"dist/completions/_plurnk-service").exist?
+      zsh_completion.install service_root/"dist/completions/_plurnk-service" => "_plurnk-service"
+    end
+    if (service_root/"dist/completions/plurnk-service.fish").exist?
+      fish_completion.install service_root/"dist/completions/plurnk-service.fish" => "plurnk-service.fish"
+    end
+  end
+
+  service do
+    run [opt_bin/"plurnk-service", "start"]
+    keep_alive successful_exit: false
+    environment_variables PATH: std_service_path_env,
+                          NODE_OPTIONS: "--max-semi-space-size=4",
+                          PLURNK_SERVICE_UPDATEABLE: "0"
+    log_path var/"log/plurnk-service.log"
+    error_log_path var/"log/plurnk-service.log"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/plurnk --version")
+    assert_match "@plurnk/plurnk-service@", shell_output("#{bin}/plurnk-service --version")
+    assert_match "_plurnk()", shell_output("#{bin}/plurnk completion bash")
+  end
+end

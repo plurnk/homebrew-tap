@@ -1,0 +1,15 @@
+{
+    "name": "@plurnk/homebrew-tap",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Official Homebrew tap for Plurnk",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=26"
+    },
+    "scripts": {
+        "test": "node --test scripts/formula.test.mjs",
+        "update": "node scripts/update-formula.mjs"
+    }
+}
