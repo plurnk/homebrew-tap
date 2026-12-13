@@ -10,7 +10,7 @@ plurnk        # interactive terminal
 plurnk web    # open browser UI (or `plurnk web --app` for a standalone window)
 ```
 
-Installing `plurnk` places both `plurnk` and `plurnk-service` on `PATH` (pinned to Homebrew's Node.js 26+ runtime regardless of active `nvm` / `fnm` project shells), along with `man plurnk`, `man plurnk-service`, and `bash`, `zsh`, and `fish` completions.
+Installing `plurnk` places both `plurnk` and `plurnk-service` on `PATH`, along with `man plurnk`, `man plurnk-service`, and `bash`, `zsh`, and `fish` completions.
 
 ## Background Service (`brew services`)
 
@@ -20,7 +20,7 @@ Installing `plurnk` places both `plurnk` and `plurnk-service` on `PATH` (pinned 
 brew services start plurnk
 ```
 
-Store provider API keys in the encrypted daemon store (`plurnk daemon config set <KEY>`) or in `~/.config/plurnk/.env` (`0600`), as `launchd` and `systemd` do not source interactive shell profiles.
+Store provider API keys in the encrypted daemon store (`plurnk daemon config set <KEY>`), as `launchd` and `systemd` do not source interactive shell profiles.
 
 ## Upgrade
 
