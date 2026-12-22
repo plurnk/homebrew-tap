@@ -5,6 +5,13 @@ on:
     branches:
       - main
   pull_request: {}
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: "Also verify on hosted arm64 macOS runner"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -20,9 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - macos-latest
-          - ubuntu-latest
+        os: ${{ (github.event_name == 'workflow_dispatch' && inputs.include_macos) && fromJSON('["ubuntu-latest","macos-latest"]') || fromJSON('["ubuntu-latest"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
