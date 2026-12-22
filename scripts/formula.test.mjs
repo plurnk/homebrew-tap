@@ -25,6 +25,7 @@ test("Formula/plurnk.rb passes ruby syntax check and matches renderFormula outpu
     assert.doesNotMatch(formula, /^require "language\/node"/mu, "avoid deprecated language/node require");
     assert.match(formula, /std_npm_args\(ignore_scripts: true\)/u);
     assert.match(formula, /arg\.start_with\?\("--min-release-age="\)/u);
+    assert.match(formula, /bash_completion\.install_symlink/u);
     assert.match(formula, /PLURNK_SERVICE_UPDATEABLE: "0"/u);
 });
 
