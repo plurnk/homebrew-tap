@@ -1,6 +1,6 @@
 # Plurnk Homebrew Tap
 
-Official [Homebrew](https://brew.sh) tap for [Plurnk](https://github.com/plurnk/plurnk) (`plurnk` CLI, **Plurnk Term**, **Plurnk Web**, and the [`plurnk-service`](https://github.com/plurnk/plurnk-service) ACPv2 daemon) on macOS and Linux.
+Official [Homebrew](https://brew.sh) tap for [Plurnk](https://github.com/plurnk/plurnk) — the agentic operating environment (`plurnk` CLI, **Plurnk Term**, **Plurnk Web**, and the [`plurnk-service`](https://github.com/plurnk/plurnk-service) ACPv2 daemon) on macOS and Linux.
 
 ## Install
 
@@ -35,7 +35,7 @@ brew services restart plurnk   # if supervised via brew services
 Update [`Formula/plurnk.rb`](Formula/plurnk.rb) against a published `@plurnk/plurnk` release and verify checksums + Ruby syntax:
 
 ```sh
-npm run update          # or: npm run update -- 12.0.0
+npm run update          # or: npm run update -- 14.1.0
 npm test
 ```
 

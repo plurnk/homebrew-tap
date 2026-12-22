@@ -15,7 +15,7 @@ export const renderFormula = ({ url, sha256 }) => {
         throw new Error(`Invalid SHA-256 hex digest: ${String(sha256)}`);
     }
     return `class Plurnk < Formula
-  desc "Terminal client and ACPv2 agentic runtime"
+  desc "Agentic operating environment: CLI, Term, Web, and ACPv2 daemon"
   homepage "https://github.com/plurnk/plurnk"
   url "${url}"
   sha256 "${sha256}"
