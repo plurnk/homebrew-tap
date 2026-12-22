@@ -26,10 +26,10 @@ class Plurnk < Formula
     cli_entry.chmod 0755
     (bin/"plurnk").write_env_script cli_entry, PATH: "#{node_bin}:${PATH}"
 
-    man1.install cli_root/"dist/posix/man/plurnk.1"
-    bash_completion.install cli_root/"dist/posix/completions/plurnk.bash" => "plurnk"
-    zsh_completion.install cli_root/"dist/posix/completions/_plurnk" => "_plurnk"
-    fish_completion.install cli_root/"dist/posix/completions/plurnk.fish" => "plurnk.fish"
+    man1.install_symlink cli_root/"dist/posix/man/plurnk.1"
+    bash_completion.install_symlink cli_root/"dist/posix/completions/plurnk.bash" => "plurnk"
+    zsh_completion.install_symlink cli_root/"dist/posix/completions/_plurnk" => "_plurnk"
+    fish_completion.install_symlink cli_root/"dist/posix/completions/plurnk.fish" => "plurnk.fish"
 
     service_candidates = [
       cli_root/"node_modules/@plurnk/plurnk-service",
@@ -42,15 +42,15 @@ class Plurnk < Formula
     service_entry.chmod 0755
     (bin/"plurnk-service").write_env_script service_entry, PATH: "#{node_bin}:${PATH}"
 
-    man1.install service_root/"dist/man/plurnk-service.1" if (service_root/"dist/man/plurnk-service.1").exist?
+    man1.install_symlink service_root/"dist/man/plurnk-service.1" if (service_root/"dist/man/plurnk-service.1").exist?
     if (service_root/"dist/completions/plurnk-service.bash").exist?
-      bash_completion.install service_root/"dist/completions/plurnk-service.bash" => "plurnk-service"
+      bash_completion.install_symlink service_root/"dist/completions/plurnk-service.bash" => "plurnk-service"
     end
     if (service_root/"dist/completions/_plurnk-service").exist?
-      zsh_completion.install service_root/"dist/completions/_plurnk-service" => "_plurnk-service"
+      zsh_completion.install_symlink service_root/"dist/completions/_plurnk-service" => "_plurnk-service"
     end
     if (service_root/"dist/completions/plurnk-service.fish").exist?
-      fish_completion.install service_root/"dist/completions/plurnk-service.fish" => "plurnk-service.fish"
+      fish_completion.install_symlink service_root/"dist/completions/plurnk-service.fish" => "plurnk-service.fish"
     end
   end
 
