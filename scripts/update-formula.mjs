@@ -31,7 +31,10 @@ export const renderFormula = ({ url, sha256 }) => {
   depends_on "node"
 
   def install
-    system "npm", "install", *std_npm_args, "--ignore-scripts"
+    npm_args = std_npm_args(ignore_scripts: true).reject do |arg|
+      arg == "--build-from-source" || arg.start_with?("--min-release-age=")
+    end
+    system "npm", "install", *npm_args
 
     node_bin = Formula["node"].opt_bin
     cli_root = libexec/"lib/node_modules/@plurnk/plurnk"
