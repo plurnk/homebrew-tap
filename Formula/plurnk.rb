@@ -1,8 +1,8 @@
 class Plurnk < Formula
-  desc "Terminal client and ACPv2 agentic runtime"
+  desc "Agentic operating environment: CLI, Term, Web, and ACPv2 daemon"
   homepage "https://github.com/plurnk/plurnk"
-  url "https://registry.npmjs.org/@plurnk/plurnk/-/plurnk-13.0.0.tgz"
-  sha256 "c116c264caf31c1343dec46cbcaa111129472bc5f0ff0c78601040fdb3956de8"
+  url "https://registry.npmjs.org/@plurnk/plurnk/-/plurnk-14.1.0.tgz"
+  sha256 "8535ab57b27511267b2670c1abf370005d5031c7a36e3c1d3eb3d020f617a0e4"
   license "MIT"
 
   livecheck do
