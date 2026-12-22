@@ -50,5 +50,5 @@ jobs:
           tap_parent="$(brew --repository)/Library/Taps/plurnk"
           mkdir -p "$tap_parent"
           ln -sfn "$GITHUB_WORKSPACE" "$tap_parent/homebrew-tap"
-          brew install --build-from-source plurnk/tap/plurnk
+          brew install plurnk/tap/plurnk
           brew test plurnk/tap/plurnk
