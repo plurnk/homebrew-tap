@@ -1,8 +1,8 @@
 class Plurnk < Formula
   desc "Agentic operating environment: CLI, Term, Web, and ACPv2 daemon"
   homepage "https://github.com/plurnk/plurnk"
-  url "https://registry.npmjs.org/@plurnk/plurnk/-/plurnk-14.2.0.tgz"
-  sha256 "60dda4d768eb5756c0ed0619f22bdcc5f907dcb71a2bfeb946039cdcf7ab3b67"
+  url "https://registry.npmjs.org/@plurnk/plurnk/-/plurnk-14.3.0.tgz"
+  sha256 "f39205aaf4bf1308137f45078bbaf91db3d2966146c3a92882951d8aa4b69ce4"
   license "MIT"
 
   livecheck do
